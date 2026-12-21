@@ -2249,5 +2249,19 @@
   });
 })();
 </script>
+<script>
+document.querySelectorAll('[data-issue]').forEach(function(a){
+  var slug=a.getAttribute('data-issue');
+  if(a.querySelector('.pdf-download')) return;
+  var p=document.createElement('p');
+  var link=document.createElement('a');
+  link.className='pdf-download';
+  link.href='pdfs/'+slug+'.pdf';
+  link.setAttribute('download','');
+  link.textContent='Download PDF';
+  p.appendChild(link);
+  a.appendChild(p);
+});
+</script>
 </body>
 </html>
